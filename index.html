@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mama's Kitchen | Authentic Nigerian Restaurant</title>
+<meta name="description" content="Mama's Kitchen serves smoky party Jollof, rich Egusi soup, soft pounded yam and more. Order on WhatsApp.">
+<meta name="theme-color" content="#0f2e22">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%230f2e22'/><text x='32' y='43' font-size='32' text-anchor='middle' fill='%23d4a843' font-family='serif'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#0f2e22;
+  --green-2:#184232;
+  --cream:#f8f2e4;
+  --cream-2:#efe5cd;
+  --gold:#d4a843;
+  --gold-light:#ecd08a;
+  --text:#23302a;
+  --muted:#5d6a63;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--cream);color:var(--text);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* ---------- Navigation ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(15,46,34,.97);border-bottom:1px solid rgba(212,168,67,.3);padding-top:env(safe-area-inset-top)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;color:var(--cream);font-family:var(--serif);font-size:1.2rem;font-weight:700;letter-spacing:.5px}
+.logo-mark{width:40px;height:40px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-style:italic;font-size:1.3rem}
+.menu-toggle{width:46px;height:46px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.menu-toggle span{width:24px;height:2px;background:var(--gold);transition:.3s}
+.menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle.open span:nth-child(2){opacity:0}
+.menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-links{position:absolute;top:100%;left:0;right:0;list-style:none;background:var(--green);padding:8px 20px 20px;display:none;border-bottom:2px solid var(--gold)}
+.nav-links.open{display:block}
+.nav-links a{display:block;color:var(--cream);padding:13px 0;font-weight:500;border-bottom:1px solid rgba(248,242,228,.1)}
+.nav-links a:hover{color:var(--gold)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:50px;font-weight:600;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:var(--green)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{border-color:var(--gold);color:var(--cream)}
+.btn-outline:hover{background:rgba(212,168,67,.15)}
+
+/* ---------- Hero ---------- */
+.hero{background:radial-gradient(circle at 80% 10%,var(--green-2),var(--green) 65%);color:var(--cream);padding:calc(108px + env(safe-area-inset-top)) 0 60px}
+.hero-grid{display:grid;gap:40px;align-items:center}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:.75rem;font-weight:600;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(2.4rem,10vw,4rem);line-height:1.12;margin-bottom:18px}
+.hero h1 em{color:var(--gold)}
+.hero p.lead{opacity:.88;margin-bottom:28px;max-width:500px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-actions .btn{flex:1 1 200px;max-width:260px}
+.hero-photo{position:relative}
+.hero-photo .photo{aspect-ratio:4/3;border-radius:200px 200px 20px 20px;border:3px solid var(--gold);box-shadow:0 25px 50px rgba(0,0,0,.4)}
+.badge{position:absolute;bottom:-18px;left:16px;background:var(--cream);color:var(--green);padding:10px 18px;border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,.3);font-weight:600;font-size:.85rem}
+
+/* ---------- Photos ---------- */
+.photo{background:linear-gradient(135deg,var(--green-2),var(--green));overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.no-image::after{content:attr(data-name);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--gold-light);font-family:var(--serif);font-size:1.15rem}
+
+/* ---------- Sections ---------- */
+section{padding:70px 0}
+.section-head{text-align:center;max-width:600px;margin:0 auto 36px}
+.section-head h2,.about h2,.hours-card h2,.contact h2{font-family:var(--serif);font-size:clamp(1.9rem,7vw,2.7rem);line-height:1.2;color:var(--green);margin-bottom:10px}
+.section-head p{color:var(--muted)}
+
+/* ---------- Menu ---------- */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 18px;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+.filter{flex:0 0 auto;border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:50px;padding:9px 18px;font-weight:500;cursor:pointer}
+.filter.active{background:var(--green);color:var(--gold-light)}
+.menu-grid{display:grid;gap:22px}
+.dish{background:#fffdf7;border-radius:18px;overflow:hidden;border:1px solid var(--cream-2);box-shadow:0 10px 30px rgba(15,46,34,.08);display:flex;flex-direction:column}
+.dish.hidden{display:none}
+.dish .photo{aspect-ratio:4/3}
+.dish-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.dish-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.dish h3{font-family:var(--serif);font-size:1.25rem;color:var(--green);line-height:1.3}
+.price{color:#8a6410;font-weight:600;white-space:nowrap;font-size:1.1rem}
+.dish p{color:var(--muted);font-size:.93rem;margin-bottom:16px;flex:1}
+.order-link{display:block;text-align:center;background:var(--green);color:var(--cream);padding:12px;border-radius:50px;font-weight:600;font-size:.93rem}
+.order-link:hover{background:var(--green-2)}
+
+/* ---------- About ---------- */
+.about{background:var(--green);color:var(--cream)}
+.about h2{color:var(--cream)}
+.about-grid{display:grid;gap:36px;align-items:center}
+.about .photo{aspect-ratio:1/1;border-radius:20px;border:2px solid var(--gold)}
+.about p{opacity:.88;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;text-align:center}
+.stat{border:1px solid rgba(212,168,67,.4);border-radius:14px;padding:14px 6px}
+.stat strong{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--gold)}
+.stat span{font-size:.78rem}
+
+/* ---------- Gallery ---------- */
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gallery-item{border:0;padding:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden}
+.gallery-item .photo{aspect-ratio:1/1;transition:transform .35s}
+.gallery-item:hover .photo{transform:scale(1.05)}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(5,18,13,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:75vh;border-radius:12px;border:2px solid var(--gold)}
+.lightbox p{color:var(--cream);margin-top:14px;text-align:center}
+.lightbox-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--green);color:var(--cream);font-size:1.6rem;cursor:pointer;line-height:1}
+
+/* ---------- Opening hours ---------- */
+.hours{background:var(--cream-2)}
+.hours-card{background:#fffdf7;max-width:580px;margin:0 auto;padding:32px 22px;border-radius:22px;border-top:5px solid var(--gold);text-align:center;box-shadow:0 15px 40px rgba(15,46,34,.1)}
+.status{display:inline-block;padding:6px 16px;border-radius:50px;font-weight:600;font-size:.85rem;margin-bottom:18px;background:var(--cream-2)}
+.status.is-open{background:#dcf2e1;color:#14622f}
+.status.is-closed{background:#f8e0da;color:#8c2f1b}
+.hours-list{list-style:none;text-align:left}
+.hours-list li{display:flex;justify-content:space-between;gap:10px;padding:11px 10px;border-bottom:1px solid var(--cream-2);font-size:.93rem}
+.hours-list li.today{background:var(--green);color:var(--gold-light);border-radius:10px;font-weight:600}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;gap:30px}
+.info-list{list-style:none;margin-top:18px}
+.info-list li{padding:14px 0;border-bottom:1px solid var(--cream-2)}
+.info-list strong{display:block;color:var(--green)}
+.info-list a{text-decoration:underline;text-underline-offset:3px}
+.form{background:var(--green);padding:26px 20px;border-radius:22px;color:var(--cream)}
+.form h3{font-family:var(--serif);font-size:1.4rem;color:var(--gold);margin-bottom:16px}
+.form label{display:block;font-size:.85rem;font-weight:500;margin-bottom:5px}
+.form input,.form select,.form textarea{width:100%;padding:13px;border-radius:10px;border:1px solid transparent;margin-bottom:14px;background:var(--cream);color:var(--text);font-size:16px}
+.form textarea{min-height:100px;resize:vertical}
+.form .btn{width:100%}
+
+/* ---------- Footer ---------- */
+footer{background:#0a2118;color:var(--cream);padding:48px 0 110px;text-align:center;font-size:.92rem}
+footer .logo{justify-content:center;margin-bottom:12px}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:20px 0}
+.footer-links a{padding:6px 0}
+.footer-links a:hover{color:var(--gold)}
+.credits{margin:20px auto 0;max-width:700px;font-size:.78rem;opacity:.75}
+.credits summary{cursor:pointer;padding:8px}
+.credits ul{list-style:none;text-align:left;margin-top:8px}
+.credits li{padding:4px 0;overflow-wrap:anywhere}
+.credits a{text-decoration:underline}
+
+/* ---------- Floating WhatsApp button ---------- */
+.whatsapp-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;background:#25d366;color:#06351a;display:flex;align-items:center;gap:8px;padding:13px 18px;border-radius:50px;font-weight:600;box-shadow:0 8px 25px rgba(0,0,0,.3)}
+.whatsapp-float svg{width:24px;height:24px;fill:currentColor}
+
+/* ---------- Tablet and desktop ---------- */
+@media(min-width:640px){
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .filters{justify-content:center}
+}
+@media(min-width:900px){
+  .menu-toggle{display:none}
+  .nav-links{display:flex;position:static;background:none;border:0;padding:0;gap:28px}
+  .nav-links a{border:0;padding:8px 0}
+  .hero-grid,.about-grid{grid-template-columns:1fr 1fr;gap:60px}
+  .contact-grid{grid-template-columns:1fr 1fr;gap:50px}
+  .menu-grid{grid-template-columns:repeat(3,1fr)}
+  .gallery-grid{grid-template-columns:repeat(4,1fr)}
+  section{padding:95px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== 1. NAVIGATION ========== -->
+<header>
+  <nav class="container nav" aria-label="Main">
+    <a href="#home" class="logo"><span class="logo-mark">M</span>MAMA'S KITCHEN</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- ========== 2. HERO ========== -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Authentic Nigerian Cuisine</p>
+      <h1>Taste the warmth of <em>home.</em></h1>
+      <p class="lead">Smoky party Jollof, rich Egusi soup and soft pounded yam, cooked fresh every day the way Mama taught us.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold wa-link" href="#contact" data-message="Hello Mama's Kitchen! I would like to place an order.">Order on WhatsApp</a>
+        <a class="btn btn-outline" href="#menu">View Our Menu</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo" data-name="Jollof, Fried Rice and Chicken">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fried%20Rice%2C%20Jollof%20rice%20and%20salad%2C%20served%20with%20Grilled%20Chicken.jpg?width=960" alt="Fried rice and Jollof rice served with grilled chicken and salad">
+      </div>
+      <div class="badge">★ Cooked fresh daily</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3 & 4. MENU WITH NAIRA PRICES ========== -->
+<section id="menu">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Our Menu</p>
+      <h2>Food that feels like family</h2>
+      <p>Tap any dish to order it on WhatsApp. All prices are in Nigerian Naira.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter menu">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="rice">Rice</button>
+      <button class="filter" data-filter="soup">Soups &amp; Swallow</button>
+      <button class="filter" data-filter="sides">Grills &amp; Sides</button>
+      <button class="filter" data-filter="drinks">Drinks</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <article class="dish" data-category="rice">
+        <div class="photo" data-name="Jollof Rice"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jollof%20rice%20with%20fried%20fish%20and%20plantains%20garnished%20with%20cucumber%20and%20tomatoes.jpg?width=500" alt="Jollof rice with fried fish and plantain"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Smoky Jollof Rice</h3><span class="price">₦3,500</span></div>
+          <p>Party-style Jollof with fried fish and sweet plantain.</p>
+          <a class="order-link wa-link" href="#contact" data-message="Hello! I would like to order Smoky Jollof Rice (₦3,500).">Order this dish</a>
+        </div>
+      </article>
+
+      <article class="dish" data-category="rice">
+        <div class="photo" data-name="Fried Rice"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/African%20Fried%20Rice%20with%20Fried%20Plantain%20and%20Beef.jpg?width=500" alt="Nigerian fried rice with plantain and beef"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Nigerian Fried Rice</h3><span class="price">₦3,800</span></div>
+          <p>Colourful vegetable rice served with beef and fried plantain.</p>
+          <a class="order-link wa-link" href="#contact" data-message="Hello! I would like to order Nigerian Fried Rice (₦3,800).">Order this dish</a>
+        </div>
+      </article>
+
+      <article class="dish" data-category="soup">
+        <div class="photo" data-name="Egusi Soup"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/EGUSI%20SOUP.JPG?width=500" alt="A serving of Egusi soup"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Egusi Soup</h3><span class="price">₦3,000</span></div>
+          <p>Ground melon seed soup with leafy greens and assorted meat.</p>
+          <a class="order-link wa-link" href="#contact" data-message="Hello! I would like to order Egusi Soup (₦3,000).">Order this dish</a>
+        </div>
+      </article>
+
+      <article class="dish" data-category="soup">
+        <div class="photo" data-name="Pounded Yam and Egusi"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pounded%20Yam%20and%20Egusi%20Soup.jpg?width=500" alt="Pounded yam with Egusi soup and fish"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Pounded Yam &amp; Egusi</h3><span class="price">₦4,500</span></div>
+          <p>Smooth, stretchy pounded yam with Egusi soup and fish.</p>
+          <a class="order-link wa-link" href="#contact" data-message="Hello! I would like to order Pounded Yam and Egusi (₦4,500).">Order this dish</a>
+        </div>
+      </article>
+
+      <article class="dish" data-category="soup">
+        <div class="photo" data-name="Pounded Yam and Vegetable Soup"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pounded%20Yam%20and%20Vegetable%20soup.jpg?width=500" alt="Pounded yam with vegetable soup and assorted meat"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Pounded Yam &amp; Vegetable Soup</h3><span class="price">₦4,800</span></div>
+          <p>Ugu and water leaf soup with chicken, fish, beef and ponmo.</p>
+          <a class="order-link wa-link" href="#contact" data-message="Hello! I would like to order Pounded Yam and Vegetable Soup (₦4,800).">Order this dish</a>
+        </div>
+      </article>
+
+      <article class="dish" data-category="soup">
+        <div class="photo" data-name="Catfish Pepper Soup"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/African%20Cat-Fish%20Pepper%20Soup.jpg?width=500" alt="Catfish pepper soup"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Catfish Pepper Soup</h3><span class="price">₦5,500</span></div>
+          <p>Fresh catfish in a hot, fragrant broth of local spices.</p>
+          <a class="order-link wa-link" href="#contact" data-message="Hello! I would like to order Catfish Pepper Soup (₦5,500).">Order this dish</a>
+        </div>
+      </article>
+
+      <article class="dish" data-category="sides">
+        <div class="photo" data-name="Beef Suya"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Nigerian%20home%20made%20suya%20and%20sliced%20onions.png?width=500" alt="Beef suya with sliced onions"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Beef Suya</h3><span class="price">₦2,500</span></div>
+          <p>Spicy grilled beef with yaji pepper and fresh onions.</p>
+          <a class="order-link wa-link" href="#contact" data-message="Hello! I would like to order Beef Suya (₦2,500).">Order this dish</a>
+        </div>
+      </article>
+
+      <article class="dish" data-category="sides">
+        <div class="photo" data-name="Moi Moi"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Wrapped%20moi%20moi.jpg?width=500" alt="Wrapped moi moi"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Moi Moi</h3><span class="price">₦1,000</span></div>
+          <p>Soft steamed bean pudding with pepper and onion.</p>
+          <a class="order-link wa-link" href="#contact" data-message="Hello! I would like to order Moi Moi (₦1,000).">Order this dish</a>
+        </div>
+      </article>
+
+      <article class="dish" data-category="sides">
+        <div class="photo" data-name="Fried Plantain (Dodo)"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Fried%20Ripe%20Plantain.jpg?width=500" alt="Fried ripe plantain"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Dodo (Fried Plantain)</h3><span class="price">₦1,200</span></div>
+          <p>Golden, caramelised ripe plantain.</p>
+          <a class="order-link wa-link" href="#contact" data-message="Hello! I would like to order Dodo (₦1,200).">Order this dish</a>
+        </div>
+      </article>
+
+      <article class="dish" data-category="sides">
+        <div class="photo" data-name="Puff Puff"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Nigerian-puff-puff-recipe%20cropped.jpg?width=500" alt="Puff puff"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Puff Puff</h3><span class="price">₦800</span></div>
+          <p>Warm, fluffy fried dough balls with a touch of sweetness.</p>
+          <a class="order-link wa-link" href="#contact" data-message="Hello! I would like to order Puff Puff (₦800).">Order this dish</a>
+        </div>
+      </article>
+
+      <article class="dish" data-category="drinks">
+        <div class="photo" data-name="Zobo Drink"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Zobo%20drink.jpg?width=500" alt="Zobo hibiscus drink"></div>
+        <div class="dish-body">
+          <div class="dish-top"><h3>Chilled Zobo</h3><span class="price">₦700</span></div>
+          <p>Refreshing hibiscus drink, served ice cold.</p>
+          <a class="order-link wa-link" href="#contact" data-message="Hello! I would like to order Chilled Zobo (₦700).">Order this dish</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== 5. ABOUT ========== -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="photo" data-name="Mama's Egusi and Pounded Yam">
+      <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Plates%20of%20Egusi%20Soup%20with%20vegetables%20and%20wrapped%20Pounded%20Yam.jpg?width=960" alt="Plates of Egusi soup with wrapped pounded yam">
+    </div>
+    <div>
+      <p class="eyebrow">Our Story</p>
+      <h2>From Mama's pot to your table</h2>
+      <p>Mama's Kitchen began with one woman, one big pot and neighbours who kept coming back for more. Today we still cook the same way: patiently, generously and with real ingredients.</p>
+      <p>We buy fresh produce from local markets, blend our own pepper mixes and treat every guest like family. Come hungry and leave happy.</p>
+      <div class="stats">
+        <div class="stat"><strong>15+</strong><span>Years of recipes</span></div>
+        <div class="stat"><strong>30+</strong><span>Local dishes</span></div>
+        <div class="stat"><strong>7</strong><span>Days a week</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6. GALLERY ========== -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Gallery</p>
+      <h2>A feast for your eyes</h2>
+      <p>Tap a photo to see it larger.</p>
+    </div>
+    <div class="gallery-grid">
+      <button class="gallery-item" aria-label="View Jollof rice and chicken"><div class="photo" data-name="Jollof and Chicken"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20plate%20of%20jollof%20rice%20and%20chicken.jpg?width=500" alt="A plate of Jollof rice and chicken"></div></button>
+      <button class="gallery-item" aria-label="View Jollof, fried rice and chicken"><div class="photo" data-name="Party Plates"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Plates%20of%20Jollof%20Rice%2C%20Fried%20Rice%20and%20Chicken.jpg?width=500" alt="Plates of Jollof rice, fried rice and chicken"></div></button>
+      <button class="gallery-item" aria-label="View Jollof rice with salad"><div class="photo" data-name="Jollof and Salad"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jollof%20rice%20with%20lettuce%20salad.jpg?width=500" alt="Jollof rice with lettuce salad"></div></button>
+      <button class="gallery-item" aria-label="View Jollof rice and plantain"><div class="photo" data-name="Jollof and Dodo"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jollof%20Rice%20and%20fried%20plantain%20with%20diced-beef%20sauce%20and%20cucumber.jpg?width=500" alt="Jollof rice with fried plantain and beef sauce"></div></button>
+      <button class="gallery-item" aria-label="View Jollof rice with fish"><div class="photo" data-name="Jollof and Fish"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jollof%20rice%20with%20fish%20garnished%20with%20tomatoes%20cucumber%20onions%20and%20dates.jpg?width=500" alt="Jollof rice with fish, tomatoes and cucumber"></div></button>
+      <button class="gallery-item" aria-label="View pounded yam and melon soup"><div class="photo" data-name="Pounded Yam"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pounded%20yam%20and%20melon%20soup.jpg?width=500" alt="Pounded yam with melon soup"></div></button>
+      <button class="gallery-item" aria-label="View Egusi soup and pounded yam"><div class="photo" data-name="Egusi Feast"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pounded%20Yam%20and%20Egusi%20Soup.jpg?width=500" alt="Pounded yam and Egusi soup"></div></button>
+      <button class="gallery-item" aria-label="View rice and grilled chicken"><div class="photo" data-name="Mama's Special"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Fried%20Rice%2C%20Jollof%20rice%20and%20salad%2C%20served%20with%20Grilled%20Chicken.jpg?width=500" alt="Rice combo with grilled chicken"></div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 7. OPENING HOURS ========== -->
+<section class="hours" id="hours">
+  <div class="container">
+    <div class="hours-card">
+      <p class="eyebrow">Visit Us</p>
+      <h2>Opening Hours</h2>
+      <div class="status" id="openStatus">See our hours below</div>
+      <ul class="hours-list">
+        <li data-day="1"><span>Monday</span><span>9:00 AM – 9:00 PM</span></li>
+        <li data-day="2"><span>Tuesday</span><span>9:00 AM – 9:00 PM</span></li>
+        <li data-day="3"><span>Wednesday</span><span>9:00 AM – 9:00 PM</span></li>
+        <li data-day="4"><span>Thursday</span><span>9:00 AM – 9:00 PM</span></li>
+        <li data-day="5"><span>Friday</span><span>9:00 AM – 10:00 PM</span></li>
+        <li data-day="6"><span>Saturday</span><span>10:00 AM – 10:00 PM</span></li>
+        <li data-day="0"><span>Sunday</span><span>12:00 PM – 8:00 PM</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8. CONTACT ========== -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Come and eat with us</h2>
+      <p>Questions, bulk orders or party catering? We would love to hear from you.</p>
+      <ul class="info-list">
+        <li><strong>Address</strong>12 Example Street, Lagos, Nigeria (sample address)</li>
+        <li><strong>Phone / WhatsApp</strong><a id="phoneLink" href="#contact">+234 800 000 0000 (placeholder)</a></li>
+        <li><strong>Email</strong><a href="mailto:hello@example.com">hello@example.com</a> (placeholder)</li>
+      </ul>
+    </div>
+    <form class="form" id="orderForm">
+      <h3>Send your order</h3>
+      <label for="name">Your name</label>
+      <input type="text" id="name" autocomplete="name" placeholder="e.g. Ada" required>
+      <label for="type">What do you need?</label>
+      <select id="type">
+        <option>Food delivery</option>
+        <option>Pick-up order</option>
+        <option>Table reservation</option>
+        <option>Party catering</option>
+      </select>
+      <label for="details">Details</label>
+      <textarea id="details" placeholder="e.g. 2 Jollof Rice and 1 Zobo, plus delivery address" required></textarea>
+      <button type="submit" class="btn btn-gold">Send on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== 10. FOOTER ========== -->
+<footer>
+  <div class="container">
+    <a href="#home" class="logo"><span class="logo-mark">M</span>MAMA'S KITCHEN</a>
+    <p>Authentic Nigerian food, cooked with love.</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#hours">Hours</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p>© <span id="year">2026</span> Mama's Kitchen. A fictional restaurant for demonstration.</p>
+    <details class="credits">
+      <summary>Photo credits (Wikimedia Commons)</summary>
+      <p>Photos are cropped to fit this layout. Each link shows the author and licence.</p>
+      <ul id="creditList"></ul>
+    </details>
+  </div>
+</footer>
+
+<!-- ========== 9. FLOATING WHATSAPP BUTTON ========== -->
+<a class="whatsapp-float wa-link" href="#contact" data-message="Hello Mama's Kitchen! I would like to place an order." aria-label="Order on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.500-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.200s.9 2.500 1.1 2.700c.1.2 1.800 2.800 4.500 3.9 1.700.7 2.300.8 3.100.6.5-.1 1.500-.6 1.7-1.200.2-.6.2-1.1.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>
+  Order Now
+</a>
+
+<!-- Photo viewer -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
+  <img id="lightboxImg" alt="">
+  <p id="lightboxCaption"></p>
+</div>
+
+<script>
+/* =====================================================
+   ★★★ CHANGE THIS: PLACEHOLDER WHATSAPP NUMBER ★★★
+   Use country code 234, then your number WITHOUT the first 0.
+   No "+", no spaces. Example: 08012345678 -> 2348012345678
+   ===================================================== */
+const WHATSAPP_NUMBER = "2348000000000";
+
+function whatsappUrl(message) {
+  return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+}
+
+// WhatsApp buttons
+document.querySelectorAll(".wa-link").forEach(function (link) {
+  link.href = whatsappUrl(link.dataset.message);
+  link.target = "_blank";
+  link.rel = "noopener";
+});
+
+// Phone number shown in the contact section
+const phoneLink = document.getElementById("phoneLink");
+phoneLink.href = "tel:+" + WHATSAPP_NUMBER;
+phoneLink.textContent = "+" + WHATSAPP_NUMBER + (WHATSAPP_NUMBER === "2348000000000" ? " (placeholder)" : "");
+
+// Order form sends the details to WhatsApp
+document.getElementById("orderForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const message = "Hello Mama's Kitchen!\n" +
+    "Name: " + document.getElementById("name").value.trim() + "\n" +
+    "Request: " + document.getElementById("type").value + "\n" +
+    "Details: " + document.getElementById("details").value.trim();
+  window.location.href = whatsappUrl(message);
+});
+
+// Mobile navigation
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+function setMenu(open) {
+  navLinks.classList.toggle("open", open);
+  menuToggle.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+}
+menuToggle.addEventListener("click", function () {
+  setMenu(!navLinks.classList.contains("open"));
+});
+navLinks.querySelectorAll("a").forEach(function (a) {
+  a.addEventListener("click", function () { setMenu(false); });
+});
+
+// Menu filter buttons
+const filters = document.querySelectorAll(".filter");
+filters.forEach(function (button) {
+  button.addEventListener("click", function () {
+    filters.forEach(function (b) { b.classList.remove("active"); });
+    button.classList.add("active");
+    document.querySelectorAll(".dish").forEach(function (dish) {
+      const show = button.dataset.filter === "all" || dish.dataset.category === button.dataset.filter;
+      dish.classList.toggle("hidden", !show);
+    });
+  });
+});
+
+// Photo viewer
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCaption = document.getElementById("lightboxCaption");
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.querySelectorAll(".gallery-item").forEach(function (item) {
+  item.addEventListener("click", function () {
+    const img = item.querySelector("img");
+    if (!img) return;
+    lightboxImg.src = img.src.replace("width=500", "width=960");
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = img.alt;
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  });
+});
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { closeLightbox(); setMenu(false); }
+});
+
+// Opening hours (Nigeria time). Format: day: [opening hour, closing hour], 0 = Sunday
+const HOURS = { 0: [12, 20], 1: [9, 21], 2: [9, 21], 3: [9, 21], 4: [9, 21], 5: [9, 22], 6: [10, 22] };
+
+function updateStatus() {
+  const lagos = new Date(Date.now() + 60 * 60 * 1000); // Nigeria is UTC+1
+  const day = lagos.getUTCDay();
+  const time = lagos.getUTCHours() + lagos.getUTCMinutes() / 60;
+  const isOpen = time >= HOURS[day][0] && time < HOURS[day][1];
+  const status = document.getElementById("openStatus");
+  status.textContent = isOpen ? "● Open now" : "● Closed now";
+  status.className = "status " + (isOpen ? "is-open" : "is-closed");
+  document.querySelectorAll(".hours-list li").forEach(function (li) {
+    li.classList.toggle("today", Number(li.dataset.day) === day);
+  });
+}
+updateStatus();
+setInterval(updateStatus, 60000);
+
+// Photo credits, built from the photos used on this page
+const creditList = document.getElementById("creditList");
+const seen = new Set();
+document.querySelectorAll('img[src*="Special:FilePath/"]').forEach(function (img) {
+  const file = img.getAttribute("src").split("Special:FilePath/")[1].split("?")[0];
+  if (seen.has(file)) return;
+  seen.add(file);
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = "https://commons.wikimedia.org/wiki/File:" + file;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = decodeURIComponent(file);
+  li.appendChild(a);
+  creditList.appendChild(li);
+});
+
+// If a photo cannot load, show the dish name instead
+document.querySelectorAll(".photo img").forEach(function (img) {
+  function fail() {
+    img.parentElement.classList.add("no-image");
+    img.style.display = "none";
+  }
+  img.addEventListener("error", fail);
+  if (img.complete && img.naturalWidth === 0 && img.loading !== "lazy") fail();
+});
+
+// Current year in the footer
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
